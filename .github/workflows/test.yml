@@ -1,0 +1,13 @@
+name: Project verification
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - run: python -c "from streamlit.testing.v1 import AppTest; a=AppTest.from_file('app.py').run(); a.button[0].click().run(); assert not a.exception"
